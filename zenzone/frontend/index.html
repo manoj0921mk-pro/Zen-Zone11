@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#557b65">
+  <meta name="description" content="ZenZone - CalmCode Retreat: breathing, meditation, desk yoga and a private mood journal for students.">
+  <title>ZenZone - CalmCode Retreat</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true">☁️</div>
+      <div>
+        <h1>ZenZone</h1>
+        <small>CalmCode Retreat</small>
+      </div>
+    </div>
+    <div class="user-bar">
+      <span id="userEmail" class="muted" hidden></span>
+      <button id="logoutBtn" class="secondary" type="button" hidden>Log out</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <h2>Pause. Breathe.<br>You've got this.</h2>
+      <p>A quiet corner for busy minds. Take a break and relax.</p>
+      <button type="button" data-open="breathDialog">Start a calm break →</button>
+    </section>
+
+    <div class="section-head"><h2>Choose your reset</h2></div>
+    <section class="grid" aria-label="Calm tools">
+      <div class="card feature">
+        <div class="emoji" aria-hidden="true">🫁</div>
+        <h3>Guided Breathing</h3>
+        <p>Box (4-4-4-4), 4-7-8 or a gentle 4-2-6 rhythm.</p>
+        <button type="button" data-open="breathDialog">Start breathing</button>
+      </div>
+      <div class="card feature">
+        <div class="emoji" aria-hidden="true">🆘</div>
+        <h3>Exam Panic SOS</h3>
+        <p>A short guided reset for exam stress.</p>
+        <button type="button" id="startSos">Start SOS mode</button>
+      </div>
+      <div class="card feature">
+        <div class="emoji" aria-hidden="true">🧘</div>
+        <h3>Desk Yoga</h3>
+        <p>Simple stretches for study breaks.</p>
+        <button type="button" data-open="yogaDialog">View 10 poses</button>
+      </div>
+      <div class="card feature">
+        <div class="emoji" aria-hidden="true">🌧️</div>
+        <h3>Ambient Soundscape</h3>
+        <p>Relax with gentle sounds.</p>
+        <button type="button" data-open="soundDialog">Open soundscape</button>
+      </div>
+      <div class="card feature">
+        <div class="emoji" aria-hidden="true">📔</div>
+        <h3>Mood Journal</h3>
+        <p>Private daily check-ins with insights.</p>
+        <button type="button" id="goJournal">Check in</button>
+      </div>
+      <div class="card feature">
+        <div class="emoji" aria-hidden="true">⏳</div>
+        <h3>Meditation Timer</h3>
+        <p>Choose a peaceful meditation session.</p>
+        <button type="button" data-open="medDialog">Start timer</button>
+      </div>
+    </section>
+
+    <div class="section-head"><h2 id="journalHeading">Daily Check-in</h2></div>
+
+    <!-- Logged-out view -->
+    <section class="card auth-card" id="authCard" aria-labelledby="authTitle">
+      <h3 id="authTitle">Log in to keep your private journal</h3>
+      <p class="muted">Your check-ins are saved to your own account and nobody else can see them.</p>
+      <form id="authForm" novalidate>
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" maxlength="72" required>
+        <p class="hint">New accounts need at least 8 characters, with a letter and a number.</p>
+        <p id="authError" class="form-error" role="alert" hidden></p>
+        <div class="controls left">
+          <button type="submit" value="login">Log in</button>
+          <button type="submit" value="register" class="secondary">Create account</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Logged-in view -->
+    <section class="two" id="journalArea" hidden>
+      <div class="card">
+        <h3>How are you feeling today?</h3>
+        <div id="moodPicker" class="moods" role="group" aria-label="Choose your mood"></div>
+
+        <label for="stress">Stress level: <b id="stressVal">3 / 5</b></label>
+        <input id="stress" type="range" min="1" max="5" value="3">
+
+        <label for="reflection">Your thoughts</label>
+        <textarea id="reflection" maxlength="500" placeholder="Today I feel..."></textarea>
+        <p class="hint"><span id="noteCount">0</span> / 500</p>
+
+        <button type="button" id="saveMood">Save Check-in</button>
+        <div id="entries" class="entries" aria-live="polite"></div>
+      </div>
+
+      <div class="card">
+        <h3>Your Stress Trend</h3>
+        <p class="muted">Lower is calmer. Last 7 check-ins.</p>
+        <div class="chart" id="chart" role="img" aria-label="Bar chart of your recent stress levels"></div>
+        <button type="button" class="secondary" id="clearLogs">Clear journal</button>
+      </div>
+    </section>
+
+    <section class="card insights-card" id="insightsCard" aria-labelledby="insightsTitle" hidden>
+      <h3 id="insightsTitle">Your insights</h3>
+      <div id="insights"></div>
+    </section>
+
+    <div class="section-head"><h2>A Gentle Reminder</h2></div>
+    <div class="card">
+      <h3 id="affirmation" aria-live="polite">I can take one step at a time.</h3>
+      <button type="button" class="secondary" id="newAffirmation">Another reminder ↻</button>
+    </div>
+  </main>
+
+  <footer>ZenZone · A student-friendly calm space</footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Guided breathing -->
+  <dialog id="breathDialog" aria-labelledby="breathTitle">
+    <div class="modal-box">
+      <h2 id="breathTitle">Guided Breathing</h2>
+      <label for="breathPattern">Pattern</label>
+      <select id="breathPattern"></select>
+      <div class="breath-circle" id="breathCircle"><span id="breathCue">Ready?</span></div>
+      <div class="timer" id="breathCount" aria-live="off">4</div>
+      <p class="muted center">Inhale · Hold · Exhale · Hold</p>
+      <div class="controls">
+        <button type="button" id="breathStart">Start</button>
+        <button type="button" class="secondary" id="breathReset">Reset</button>
+        <button type="button" class="secondary" data-close>Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Desk yoga -->
+  <dialog id="yogaDialog" aria-labelledby="yogaTitle">
+    <div class="modal-box">
+      <h2 id="yogaTitle">10 Desk Yoga Poses</h2>
+      <div class="pose-grid" id="poses"></div>
+      <div class="controls"><button type="button" data-close>Close</button></div>
+    </div>
+  </dialog>
+
+  <!-- Soundscape -->
+  <dialog id="soundDialog" aria-labelledby="soundTitle">
+    <div class="modal-box">
+      <h2 id="soundTitle">Ambient Soundscape</h2>
+      <label for="soundType">Sound</label>
+      <select id="soundType">
+        <option value="rain">Gentle Rain</option>
+        <option value="forest">Forest</option>
+        <option value="noise">White Noise</option>
+        <option value="bell">Temple Bells</option>
+      </select>
+      <label for="volume">Volume</label>
+      <input type="range" id="volume" min="0" max="100" value="40">
+      <div class="controls">
+        <button type="button" id="soundBtn">▶ Play</button>
+        <button type="button" class="secondary" data-close>Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Meditation -->
+  <dialog id="medDialog" aria-labelledby="medTitle">
+    <div class="modal-box">
+      <h2 id="medTitle">Meditation Timer</h2>
+      <label for="medDuration">Duration</label>
+      <select id="medDuration">
+        <option value="2">2 Minutes</option>
+        <option value="3">3 Minutes</option>
+        <option value="5" selected>5 Minutes</option>
+        <option value="7">7 Minutes</option>
+        <option value="10">10 Minutes</option>
+      </select>
+      <div class="timer" id="medClock">05:00</div>
+      <p id="medMessage" class="center" aria-live="polite">Sit comfortably and relax.</p>
+      <div class="controls">
+        <button type="button" id="medStart">Start</button>
+        <button type="button" class="secondary" id="medReset">Reset</button>
+        <button type="button" class="secondary" data-close>Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Exam Panic SOS -->
+  <dialog id="sosDialog" class="sos-dialog" aria-labelledby="sosTitle">
+    <div class="sos-inner">
+      <h1 id="sosTitle">You're here. That's enough for now.</h1>
+      <p id="sosPrompt">Put both feet on the floor.</p>
+      <div class="breath-circle" id="sosCircle"><span id="sosCue">Settle</span></div>
+      <div class="timer" id="sosClock">02:00</div>
+      <p id="sosStep">Step 1 of 4</p>
+      <button type="button" data-close>Finish Calm Break</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

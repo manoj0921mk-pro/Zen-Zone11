@@ -1,0 +1,10 @@
+{
+  "name": "ZenZone - CalmCode Retreat",
+  "short_name": "ZenZone",
+  "description": "Breathing, meditation, desk yoga and a private mood journal.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f7f2",
+  "theme_color": "#557b65",
+  "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
